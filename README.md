@@ -6,17 +6,15 @@ Execution Tracer is a flexible, minimalist, low overhead and open-source tool to
 
 ## Status
 
-This project is in alpha stage.  More work is needed in terms of baseline functionality, example code and basic documentation.  At that time it will transition to beta stage and open to early collaborators.  No there is no time estimate for transition to beta stage.
+This project is in alpha stage.  More work is needed in terms of baseline functionality, example code and basic documentation.  At that time it will transition to beta stage and open to early collaborators.  Right now there is no time estimate for transition to beta stage.
 
 ## Documentation Updates
 
-UML diagrams in this document are made using [PlantUML](https://plantuml.com/). Source files reside under `doc/images/src` and rendered image files go under `doc/images/out`. It is recommended but not necessary to use the VS Code [Plant UML extension](https://marketplace.visualstudio.com/items?itemName=jebbs.plantuml). If you open this project in VS Code, the PlantUML extension will be recommended automatically. All rendered images can be updated using "PlantUML: Export Workspace Diagrams" from the command palette.
+UML diagrams in this document are made using [PlantUML](https://plantuml.com/). Source files reside under `doc/images/src`.  Rendered image files reside under `doc/images/out`. It is recommended but not necessary to use the VS Code [Plant UML extension](https://marketplace.visualstudio.com/items?itemName=jebbs.plantuml). If you open this project in VS Code, the PlantUML extension will be recommended automatically. All rendered images can be updated using "PlantUML: Export Workspace Diagrams" from the command palette.
 
 Alternatively, PlantUML can be run locally. Instructions for local installation of PlantUML are [here](https://plantuml.com/starting). If run locally, output paths must follow the same convention outlined by the `plantuml` settings in `.vscode/settings.json`.
 
-> __Note:__ In the interests of platform-agnosticism and full CLI support, future development of this project may transition to script-based updates of documentation along with a corresponding `make` target.
-
-> __Note:__ This project intentionally _does not_ use the inlined form of PlantUML source in Markdown docs since feature relies on support from each SaaS vendor (e.g. GitHub, GitLab, etc.) and is therefore not portable.
+> __Note:__ This project intentionally _does not_ use the inlined form of PlantUML source in Markdown docs since this feature relies on support from each SaaS vendor (e.g. GitHub, GitLab, etc.) and is therefore not portable.
 
 ## Theory of Operation
 
@@ -32,11 +30,12 @@ The trace log is in a raw binary format.  Effective processing requires a MAP fi
 
 For the on-target code, the TRACE macros can be considered the front end. Everything between the write shim and the physical interface can be considered the back end. The interface choice is up to the developer and is outside the scope of Execution Tracer. Possibilities for the back end include:
 
-- Have a background thread deliver raw contents in real time to RTT, SWO or serial port.
-  - Save this stream to a file for processing later.
-  - Process this stream in real time with the Python script.
-- Snapshot the buffer after a crash or hard fault.
-  - Save this snapshot to flash or RAM and offload the snapshot later as part of a crashlytics report.
+- Have the idle thread call `DumpExecTraceLog()` and write the contents to a UART. On the PC side, you could.
+  - Use a terminal app to save the stream to a file and process it later with `trace_from_file.py`.  
+    OR
+  - Process this stream in real time with `trace_from_ser_port.py`.
+- Set the buffer to overwrite mode and use the `TRACE` macros, but don't call `DumpExecTraceLog()` during normal execution.
+  - After a crash, snapshot the trace buffer to flash or RAM and offload the snapshot later as part of a crashlytics report.
 
 ### Example Sequence Diagram
 
