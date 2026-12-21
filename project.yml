@@ -8,7 +8,7 @@
   :release_build: TRUE
   :test_file_prefix: test_
   :which_ceedling: gem
-  :ceedling_version: 1.2.3    # Ceedling 1.x required; 0.x config syntax is not supported
+  :ceedling_version: 1.2.3    # see README: Running the Unit Tests
 
 :environment:
 
@@ -71,7 +71,8 @@
   # Therefore every test file, including each NEW test file, needs its own
   # explicit entry below, or it is compiled with none of these defines.
   # (Per-file sections directly under :defines:, the 0.x layout, are silently
-  # ignored by 1.x.)
+  # ignored by 1.x. The keys above are only YAML anchor holders; see the note
+  # at the top of this section.)
   :test:
     :test_get_and_put_common:
       - *common_defines
