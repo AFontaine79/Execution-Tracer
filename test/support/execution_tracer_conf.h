@@ -8,11 +8,18 @@
 #ifndef LIB_INCLUDE_EXECUTION_TRACER_CONF_H_
 #define LIB_INCLUDE_EXECUTION_TRACER_CONF_H_
 
+#include <stdint.h>
+
+#include "fake_memory.h"
+
 /* All CONFIG_ settings come from Ceedling project.yml file */
 
 #define FLASH_BASE                      CONFIG_FLASH_BASE
-#define RAM_BASE                        CONFIG_RAM_BASE
-#define SFR_BASE                        CONFIG_SFR_BASE
+
+/* RAM and Memory-Mapped Registers don't exist at fixed addresses on the host,
+ * so their bases are the host addresses of the fake regions instead. */
+#define RAM_BASE                        ((uintptr_t)fakeRamRegion)
+#define SFR_BASE                        ((uintptr_t)fakeRegisterRegion)
 
 #define STOP_TRACING_AFTER_RESET        CONFIG_STOP_AFTER_RESET
 #define USE_NOINIT_RAM_FOR_TRACING      CONFIG_USE_NO_INIT

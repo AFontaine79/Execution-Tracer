@@ -50,10 +50,9 @@
   # this is creating a YAML alias that is replaced into each test section.
   :common: &common_defines
     - UNIT_TEST
-    # Base values modified to work for host OS build
-    - CONFIG_FLASH_BASE=0x00000000    # Normally 0x08000000 on ST
-    - CONFIG_RAM_BASE=0x00000000      # Normally 0x20000000 on Arm or ST
-    - CONFIG_SFR_BASE=0x00000000      # Normally 0x40000000 on ST
+    # RAM_BASE and SFR_BASE are not set here: the test harness maps them to
+    # fake memory regions (see test/support/fake_memory.h).
+    - CONFIG_FLASH_BASE=0x08000000    # Based on ST
     - CONFIG_STOP_AFTER_RESET=0
     - CONFIG_USE_NO_INIT=0
   :overwrite_disabled: &overwrite_disabled_defines

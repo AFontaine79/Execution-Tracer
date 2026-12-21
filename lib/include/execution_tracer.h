@@ -156,7 +156,7 @@
  */
 #define TRACE_SFRValue(reg)     TRACE_Put(                                      \
     ((TRACE_IDCODE_SFR_VALUE << TRACE_IDCODE_Pos) & TRACE_IDCODE_Msk) |         \
-    ((((uintptr_t)(&reg) - RAM_BASE) << TRACE_DATA_Pos) & TRACE_DATA_Msk));     \
+    ((((uintptr_t)(&reg) - SFR_BASE) << TRACE_DATA_Pos) & TRACE_DATA_Msk));     \
     TRACE_Put(reg)
 
 
