@@ -10,6 +10,7 @@
 #include "unity.h"
 #include "execution_tracer.h"
 #include "helper_functions.h"
+#include "fake_memory.h"
 
 #define TRACE_MODULE        1
 
@@ -25,11 +26,11 @@ void tracedFunction(void)
     TRACE_FunctionExit(tracedFunction);
 }
 
-#define FIRST_TRACED_LINE       33
-#define SECOND_TRACED_LINE      34
+#define FIRST_TRACED_LINE       34
+#define SECOND_TRACED_LINE      35
 void tracedLines(void)
 {
-    _Static_assert(__LINE__ == 32, "Adjust FIRST_TRACED_LINE, SECOND_TRACED_LINE and this check");
+    _Static_assert(__LINE__ == 33, "Adjust FIRST_TRACED_LINE, SECOND_TRACED_LINE and this check");
     TRACE_Line(TRACE_MODULE);
     TRACE_Line(TRACE_MODULE);
 }
@@ -84,21 +85,27 @@ void test_TraceLine(void)
     helper_VerifyLineTrace(TRACE_MODULE, SECOND_TRACED_LINE);
 }
 
-uint32_t testVariable = TEST_VALUE_A;
+/* Test variables live in the fake RAM and register regions (see fake_memory.h),
+ * so each one's address offset is a known constant. The register is written
+ * the way CMSIS device headers define memory-mapped registers. */
+#define FAKE_VARIABLE_INDEX         3
+#define FAKE_VARIABLE_OFFSET        0x0C        /* FAKE_VARIABLE_INDEX words */
+#define FAKE_VARIABLE               (fakeRamRegion[FAKE_VARIABLE_INDEX])
+
+#define FAKE_REGISTER_INDEX         4
+#define FAKE_REGISTER_OFFSET        0x10        /* FAKE_REGISTER_INDEX words */
+#define FAKE_REGISTER               (*(volatile uint32_t *)&fakeRegisterRegion[FAKE_REGISTER_INDEX])
+
 void test_TraceVariable(void)
 {
-    TRACE_VariableValue(testVariable);
-    helper_VerifyVariableTrace(&testVariable, testVariable);
+    FAKE_VARIABLE = TEST_VALUE_A;
+    TRACE_VariableValue(FAKE_VARIABLE);
+    helper_VerifyVariableTrace(FAKE_VARIABLE_OFFSET, TEST_VALUE_A);
 }
 
-/* SFRs don't exist when testing on the host, so there's not much that can be
- * done here other than faking it out. TRACE_SFRValue works the same as
- * TRACE_VariableValue, except with different ID code and memory offset.
- */
-uint32_t someMemoryMappedPeripheralRegister = TEST_VALUE_B;
 void test_TraceSFR(void)
 {
-    TRACE_SFRValue(someMemoryMappedPeripheralRegister);
-    helper_VerifySFRTrace(&someMemoryMappedPeripheralRegister,
-            someMemoryMappedPeripheralRegister);
+    FAKE_REGISTER = TEST_VALUE_B;
+    TRACE_SFRValue(FAKE_REGISTER);
+    helper_VerifySFRTrace(FAKE_REGISTER_OFFSET, TEST_VALUE_B);
 }
