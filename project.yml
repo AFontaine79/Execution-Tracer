@@ -2,13 +2,13 @@
 
 :project:
   :use_exceptions: FALSE
-  :use_test_preprocessor: TRUE
+  :use_test_preprocessor: :all
   :use_auxiliary_dependencies: TRUE
   :build_root: build
   :release_build: TRUE
   :test_file_prefix: test_
   :which_ceedling: gem
-  :ceedling_version: '?'
+  :ceedling_version: 1.2.3    # see README: Running the Unit Tests
 
 :environment:
 
@@ -64,22 +64,36 @@
     - CONFIG_BUFFER_LENGTH=32
   :small_size_buffer: &small_buffer_defines
     - CONFIG_BUFFER_LENGTH=8
+  # Ceedling 1.x: per-test-file defines are filename matchers under :test:.
+  # Defines from ALL matchers that match a file are combined (matching does not
+  # stop at the first hit), so a catch-all matcher (e.g. :*:) would leak its
+  # values into files that have their own entry (e.g. both buffer lengths).
+  # Therefore every test file, including each NEW test file, needs its own
+  # explicit entry below, or it is compiled with none of these defines.
+  # (Per-file sections directly under :defines:, the 0.x layout, are silently
+  # ignored by 1.x. The keys above are only YAML anchor holders; see the note
+  # at the top of this section.)
   :test:
-    - *common_defines
-    - *overwrite_disabled_defines
-    - *medium_buffer_defines
-  :test_get_and_put_overwrite_disabled:
-    - *common_defines
-    - *overwrite_disabled_defines
-    - *medium_buffer_defines
-  :test_get_and_put_overwrite_enabled:
-    - *common_defines
-    - *overwrite_enabled_defines
-    - *medium_buffer_defines
-  :test_log_dump_function:
-    - *common_defines
-    - *overwrite_disabled_defines
-    - *small_buffer_defines
+    :test_get_and_put_common:
+      - *common_defines
+      - *overwrite_disabled_defines
+      - *medium_buffer_defines
+    :test_trace_functions:
+      - *common_defines
+      - *overwrite_disabled_defines
+      - *medium_buffer_defines
+    :test_get_and_put_overwrite_disabled:
+      - *common_defines
+      - *overwrite_disabled_defines
+      - *medium_buffer_defines
+    :test_get_and_put_overwrite_enabled:
+      - *common_defines
+      - *overwrite_enabled_defines
+      - *medium_buffer_defines
+    :test_log_dump_function:
+      - *common_defines
+      - *overwrite_disabled_defines
+      - *small_buffer_defines
 
 :cmock:
   :mock_prefix: mock_
@@ -100,9 +114,7 @@
 # See documentation to configure a given toolchain for use
 
 :plugins:
-  :load_paths:
-    - "#{Ceedling.load_path}"
   :enabled:
-    - stdout_pretty_tests_report
+    - report_tests_pretty_stdout
     - module_generator
 ...

@@ -8,6 +8,26 @@ Execution Tracer is a flexible, minimalist, low overhead and open-source tool to
 
 This project is in alpha stage.  More work is needed in terms of baseline functionality, example code and basic documentation.  At that time it will transition to beta stage and open to early collaborators.  Right now there is no time estimate for transition to beta stage.
 
+## Running the Unit Tests
+
+Unit tests are built and run on the host with [Ceedling](https://www.throwtheswitch.org/ceedling). Ceedling 1.x is required; the configuration in `project.yml` is not compatible with Ceedling 0.x. The version this project was last verified with is recorded as `:ceedling_version:` in `project.yml`.
+
+1. Install Ruby 3.x and a host C compiler (gcc). On Debian/Ubuntu: `sudo apt install ruby gcc`.
+2. Install Ceedling 1.x: `gem install ceedling -v '~> 1.0'` (use `sudo` if installing into the system Ruby). Confirm with `ceedling version`.
+3. From the repository root, run the whole suite:
+
+   ```sh
+   ceedling test:all
+   ```
+
+4. Or run a single test file by its name without the extension:
+
+   ```sh
+   ceedling test:test_log_dump_function
+   ```
+
+> __Note:__ Each test file is compiled with its own configuration values. A new test file needs its own entry under `:defines:` → `:test:` in `project.yml`; the comment there explains why.
+
 ## Documentation Updates
 
 UML diagrams in this document are made using [PlantUML](https://plantuml.com/). Source files reside under `doc/images/src`.  Rendered image files reside under `doc/images/out`. It is recommended but not necessary to use the VS Code [Plant UML extension](https://marketplace.visualstudio.com/items?itemName=jebbs.plantuml). If you open this project in VS Code, the PlantUML extension will be recommended automatically. All rendered images can be updated using "PlantUML: Export Workspace Diagrams" from the command palette.
