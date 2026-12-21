@@ -89,11 +89,11 @@ void test_TraceLine(void)
  * so each one's address offset is a known constant. The register is written
  * the way CMSIS device headers define memory-mapped registers. */
 #define FAKE_VARIABLE_INDEX         3
-#define FAKE_VARIABLE_OFFSET        0x0C        /* FAKE_VARIABLE_INDEX words */
+#define FAKE_VARIABLE_OFFSET        (FAKE_VARIABLE_INDEX * sizeof(uint32_t))
 #define FAKE_VARIABLE               (fakeRamRegion[FAKE_VARIABLE_INDEX])
 
 #define FAKE_REGISTER_INDEX         4
-#define FAKE_REGISTER_OFFSET        0x10        /* FAKE_REGISTER_INDEX words */
+#define FAKE_REGISTER_OFFSET        (FAKE_REGISTER_INDEX * sizeof(uint32_t))
 #define FAKE_REGISTER               (*(volatile uint32_t *)&fakeRegisterRegion[FAKE_REGISTER_INDEX])
 
 void test_TraceVariable(void)

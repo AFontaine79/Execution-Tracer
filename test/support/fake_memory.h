@@ -1,6 +1,9 @@
 /*
  * fake_memory.h
  *
+ *  Created on: Dec 21, 2026
+ *      Author: Aaron Fontaine
+ *
  * Host stand-ins for the MCU's RAM and Memory-Mapped Register regions.
  *
  * The host has no memory-mapped peripherals, so the Front End macros that

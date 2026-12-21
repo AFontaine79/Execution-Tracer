@@ -50,8 +50,8 @@
   # this is creating a YAML alias that is replaced into each test section.
   :common: &common_defines
     - UNIT_TEST
-    # Based on ST. RAM_BASE and SFR_BASE are not set here: the test harness
-    # maps them to fake memory regions (see test/support/fake_memory.h).
+    # RAM_BASE and SFR_BASE are not set here: the test harness maps them to
+    # fake memory regions (see test/support/fake_memory.h).
     - CONFIG_FLASH_BASE=0x08000000    # Based on ST
     - CONFIG_STOP_AFTER_RESET=0
     - CONFIG_USE_NO_INIT=0
